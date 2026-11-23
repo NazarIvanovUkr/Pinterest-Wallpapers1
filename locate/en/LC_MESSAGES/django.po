@@ -1,0 +1,26 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en\n"
+
+msgid "Explore"
+msgstr "Explore"
+
+msgid "Categories"
+msgstr "Categories"
+
+msgid "Discover"
+msgstr "Discover"
+
+msgid "Search"
+msgstr "Search"
+
+msgid "Select language"
+msgstr "Select language"
+
+msgid "Discover beautiful wallpapers for your devices."
+msgstr "Discover beautiful wallpapers for your devices."
+
+msgid "All rights reserved."
+msgstr "All rights reserved."

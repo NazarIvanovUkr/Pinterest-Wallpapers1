@@ -1,0 +1,26 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: ru\n"
+
+msgid "Explore"
+msgstr "Обзор"
+
+msgid "Categories"
+msgstr "Категории"
+
+msgid "Discover"
+msgstr "Открыть"
+
+msgid "Search"
+msgstr "Поиск"
+
+msgid "Select language"
+msgstr "Выбрать язык"
+
+msgid "Discover beautiful wallpapers for your devices."
+msgstr "Открывайте красивые обои для своих устройств."
+
+msgid "All rights reserved."
+msgstr "Все права защищены."

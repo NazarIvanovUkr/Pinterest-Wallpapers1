@@ -24,7 +24,7 @@ def home(request):
         'categories': categories,
         'search_query': search_query,
         'search_category': category,
-        'total_wallpapers': wallpapers.objects.count(),
+        'total_wallpapers': Wallpaper.objects.count(),
     }
 
     return render(request, 'home.html', context)

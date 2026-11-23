@@ -1,68 +1,153 @@
-{% load static %}
+
+{% load static i18n %}
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ LANGUAGE_CODE }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{% block title %}Wallpapers — Discover Your Style{% endblock %}</title>
+    <title>{% block title %}Pinterest Wallpapers{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
     {% block extra_css %}{% endblock %}
 </head>
 
 <body>
 
 <header class="navbar">
-    <a href="{% url 'home' %}" class="brand">
-        <span class="brand-icon">W</span>
-        <span>wallpapers<span class="brand-dot">.</span></span>
-    </a>
+    <div class="navbar-container">
 
-    <nav class="nav-links">
-        <a href="{% url 'home' %}" class="nav-link active">Explore</a>
-        <a href="{% url 'home' %}#categories" class="nav-link">Categories</a>
-        <a href="{% url 'home' %}#gallery" class="nav-link">Discover</a>
-    </nav>
-
-    <div class="nav-actions">
-        <a href="{% url 'home' %}#gallery" class="nav-search">
-            <span>⌕</span>
-            <span>Find wallpapers</span>
+        <!-- LOGO -->
+        <a href="{% url 'home' %}" class="logo">
+            <span class="logo-icon">pin</span>
+            <span class="logo-text">Pinterest Wallpapers</span>
         </a>
 
-        <a href="/admin/" class="profile-button" title="Admin panel">
-            A
-        </a>
+        <!-- NAVIGATION -->
+        <nav class="nav-links" id="navLinks">
+
+            <a href="{% url 'home' %}" class="nav-link">
+                {% trans "Explore" %}
+            </a>
+
+            <a href="{% url 'home' %}#categories" class="nav-link">
+                {% trans "Categories" %}
+            </a>
+
+            <a href="{% url 'home' %}#discover" class="nav-link">
+                {% trans "Discover" %}
+            </a>
+
+        </nav>
+
+        <!-- RIGHT SIDE -->
+        <div class="nav-actions">
+
+            <!-- SEARCH -->
+            <a href="{% url 'home' %}#search" class="search-nav">
+                <span>⌕</span>
+                <span>{% trans "Search" %}</span>
+            </a>
+
+            <!-- LANGUAGE SWITCHER -->
+            <form action="{% url 'set_language' %}"
+                  method="post"
+                  class="language-form">
+
+                {% csrf_token %}
+
+                <input type="hidden"
+                       name="next"
+                       value="{{ request.get_full_path }}">
+
+                <select name="language"
+                        aria-label="{% trans 'Select language' %}"
+                        onchange="this.form.submit()">
+
+                    <option value="uk"
+                        {% if LANGUAGE_CODE == 'uk' %}selected{% endif %}>
+                        🇺🇦 UA
+                    </option>
+
+                    <option value="ru"
+                        {% if LANGUAGE_CODE == 'ru' %}selected{% endif %}>
+                        🇷🇺 RU
+                    </option>
+
+                    <option value="en"
+                        {% if LANGUAGE_CODE == 'en' %}selected{% endif %}>
+                        🇬🇧 EN
+                    </option>
+
+                </select>
+            </form>
+
+            <!-- PROFILE -->
+            <a href="/admin/" class="profile-button" title="Admin">
+                <span>U</span>
+            </a>
+
+            <!-- MOBILE MENU -->
+            <button class="mobile-menu-button"
+                    id="mobileMenuButton"
+                    type="button"
+                    aria-label="Open menu">
+                ☰
+            </button>
+
+        </div>
+
     </div>
-
-    <button class="mobile-menu-button" id="mobileMenuButton"
-            aria-label="Open navigation" aria-expanded="false">
-        ☰
-    </button>
 </header>
 
-<main>
-    {% block content %}{% endblock %}
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+    {% block content %}
+    {% endblock %}
+
 </main>
 
+
+<!-- FOOTER -->
 <footer class="footer">
-    <div class="footer-brand">
-        <span class="brand-icon">W</span>
-        <span>wallpapers.</span>
+
+    <div class="footer-container">
+
+        <div class="footer-brand">
+            <a href="{% url 'home' %}" class="logo">
+                <span class="logo-icon">W</span>
+                <span class="logo-text">Wallpapers</span>
+            </a>
+
+            <p>
+                {% trans "Discover beautiful wallpapers for your devices." %}
+            </p>
+        </div>
+
+        <div class="footer-bottom">
+            <p>
+                © {% now "Y" %} Wallpapers.
+                {% trans "All rights reserved." %}
+            </p>
+        </div>
+
     </div>
 
-    <p>Find inspiration. Discover your style.</p>
-
-    <span class="copyright">© 2026 Wallpapers</span>
 </footer>
 
+
 <script src="{% static 'js/main.js' %}"></script>
+
 {% block extra_js %}{% endblock %}
 
 </body>
 </html>
+```
