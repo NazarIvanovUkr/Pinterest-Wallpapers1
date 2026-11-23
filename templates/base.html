@@ -1,8 +1,8 @@
 
-{% load static i18n %}
+{% load static i18n translations %}
 
 <!DOCTYPE html>
-<html lang="{{ LANGUAGE_CODE }}">
+<html lang="{{ LANGUAGE_CODE|default:'uk' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,53 +23,44 @@
 <header class="navbar">
     <div class="navbar-container">
 
-        <!-- LOGO -->
-        <a href="{% url 'home' %}" class="logo">
-            <span class="logo-icon">pin</span>
-            <span class="logo-text">Pinterest Wallpapers</span>
+        <a href="/" class="logo">
+            <span class="logo-icon">P</span>
+            <span class="logo-text">Pinterest<span> Wallpapers</span></span>
         </a>
 
-        <!-- NAVIGATION -->
         <nav class="nav-links" id="navLinks">
-
-            <a href="{% url 'home' %}" class="nav-link">
-                {% trans "Explore" %}
-            </a>
-
-            <a href="{% url 'home' %}#categories" class="nav-link">
-                {% trans "Categories" %}
-            </a>
-
-            <a href="{% url 'home' %}#discover" class="nav-link">
-                {% trans "Discover" %}
-            </a>
-
+            <a href="/">{% translate "Explore" %}</a>
+            <a href="/?category=gaming">{% translate "Categories" %}</a>
+            <a href="/#discover">{% translate "Discover" %}</a>
         </nav>
 
-        <!-- RIGHT SIDE -->
         <div class="nav-actions">
 
-            <!-- SEARCH -->
-            <a href="{% url 'home' %}#search" class="search-nav">
-                <span>⌕</span>
-                <span>{% trans "Search" %}</span>
-            </a>
+            <form action="/" method="get" class="search-nav">
+                <span class="search-icon">⌕</span>
+                <input
+                    type="search"
+                    name="q"
+                    placeholder="{% translate 'Search wallpapers...' %}"
+                    aria-label="{% translate 'Search' %}"
+                    value="{{ request.GET.q|default:'' }}"
+                >
+            </form>
 
-            <!-- LANGUAGE SWITCHER -->
             <form action="{% url 'set_language' %}"
                   method="post"
                   class="language-form">
-
                 {% csrf_token %}
 
                 <input type="hidden"
                        name="next"
                        value="{{ request.get_full_path }}">
 
-                <select name="language"
-                        aria-label="{% trans 'Select language' %}"
-                        onchange="this.form.submit()">
-
+                <select
+                    name="language"
+                    aria-label="{% translate 'Select language' %}"
+                    onchange="this.form.submit()"
+                >
                     <option value="uk"
                         {% if LANGUAGE_CODE == 'uk' %}selected{% endif %}>
                         🇺🇦 UA
@@ -84,65 +75,58 @@
                         {% if LANGUAGE_CODE == 'en' %}selected{% endif %}>
                         🇬🇧 EN
                     </option>
-
                 </select>
             </form>
 
-            <!-- PROFILE -->
-            <a href="/admin/" class="profile-button" title="Admin">
-                <span>U</span>
-            </a>
-
-            <!-- MOBILE MENU -->
-            <button class="mobile-menu-button"
-                    id="mobileMenuButton"
-                    type="button"
-                    aria-label="Open menu">
-                ☰
-            </button>
+            {% if user.is_authenticated %}
+                <a href="/accounts/profile/" class="profile-button">
+                    {% translate "Profile" %}
+                </a>
+            {% else %}
+                <a href="/accounts/login/" class="profile-button">
+                    {% translate "Login" %}
+                </a>
+            {% endif %}
 
         </div>
+
+        <button
+            class="mobile-menu-button"
+            id="mobileMenuButton"
+            type="button"
+            aria-label="{% translate 'Menu' %}"
+        >
+            ☰
+        </button>
 
     </div>
 </header>
 
-
-<!-- MAIN CONTENT -->
-<main class="main-content">
-
-    {% block content %}
-    {% endblock %}
-
+<main>
+    {% block content %}{% endblock %}
 </main>
 
-
-<!-- FOOTER -->
 <footer class="footer">
-
     <div class="footer-container">
 
-        <div class="footer-brand">
-            <a href="{% url 'home' %}" class="logo">
-                <span class="logo-icon">W</span>
-                <span class="logo-text">Wallpapers</span>
-            </a>
+        <a href="/" class="logo footer-logo">
+            <span class="logo-icon">P</span>
+            <span class="logo-text">Pinterest<span> Wallpapers</span></span>
+        </a>
 
-            <p>
-                {% trans "Discover beautiful wallpapers for your devices." %}
-            </p>
-        </div>
+        <p>
+            {% translate "Discover beautiful wallpapers for your desktop, smartphone and creative setup." %}
+        </p>
 
         <div class="footer-bottom">
-            <p>
-                © {% now "Y" %} Wallpapers.
-                {% trans "All rights reserved." %}
-            </p>
+            <span>
+                © {% now "Y" %} Pinterest Wallpapers.
+                {% translate "All rights reserved." %}
+            </span>
         </div>
 
     </div>
-
 </footer>
-
 
 <script src="{% static 'js/main.js' %}"></script>
 
@@ -150,4 +134,3 @@
 
 </body>
 </html>
-```

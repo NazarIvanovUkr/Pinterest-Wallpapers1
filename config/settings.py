@@ -1,13 +1,26 @@
-
+#config/setting.py
 from pathlib import Path
 from django.utils.translation import gettext_lazy as _
 
 # BASE DIRECTORY
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-
 # SECURITY
 SECRET_KEY = 'django-insecure-change-this-key-before-deployment'
+
+LANGUAGE_CODE = 'uk'
+
+LANGUAGES = [
+    ('uk', _('Українська')),
+    ('ru', _('Русский')),
+    ('en', _('English')),
+]
+
+TIME_ZONE = 'Europe/Kyiv'
+
+USE_I18N = True
+USE_TZ = True
+
 
 DEBUG = True
 
@@ -32,9 +45,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
-
     'django.middleware.locale.LocaleMiddleware',
-
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -100,9 +111,9 @@ AUTH_PASSWORD_VALIDATORS = [
 LANGUAGE_CODE = 'uk'
 
 LANGUAGES = [
-    ('uk', _('Українська')),
-    ('ru', _('Русский')),
-    ('en', _('English')),
+    ('uk', 'Українська'),
+    ('ru', 'Русский'),
+    ('en', 'English'),
 ]
 
 TIME_ZONE = 'Europe/Kyiv'
@@ -111,9 +122,7 @@ USE_I18N = True
 
 USE_TZ = True
 
-LOCALE_PATHS = [
-    BASE_DIR / 'locale',
-]
+
 
 
 # STATIC FILES
