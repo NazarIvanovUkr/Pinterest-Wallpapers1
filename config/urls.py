@@ -9,6 +9,8 @@ urlpatterns = [
 
     path('i18n/', include('django.conf.urls.i18n')),
 
+    path('accounts/', include('accounts.urls')),
+
     path('', include('wallpapers.urls')),
 ]
 

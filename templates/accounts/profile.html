@@ -1,0 +1,43 @@
+
+{% extends 'base.html' %}
+{% load translations %}
+
+{% block title %}{% translate "Profile" %} — Pinterest Wallpapers{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+    <div class="auth-card">
+
+        <div class="auth-logo">
+            <span class="logo-icon">P</span>
+        </div>
+
+        <span class="auth-eyebrow">PINTEREST WALLPAPERS</span>
+
+        <h1>{% translate "Your profile" %}</h1>
+
+        <p class="auth-description">
+            {% translate "Welcome" %}, {{ user.username }}!
+        </p>
+
+        <div class="profile-details">
+            <p><strong>{% translate "Username" %}:</strong> {{ user.username }}</p>
+            <p><strong>Email:</strong> {{ user.email|default:"—" }}</p>
+        </div>
+
+        <a href="{% url 'home' %}" class="auth-submit">
+            {% translate "Explore wallpapers" %}
+        </a>
+
+        <form method="post" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="auth-logout">
+                {% translate "Logout" %}
+            </button>
+        </form>
+
+    </div>
+</section>
+
+{% endblock %}

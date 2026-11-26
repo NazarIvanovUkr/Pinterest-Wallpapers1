@@ -23,21 +23,34 @@
 <header class="navbar">
     <div class="navbar-container">
 
-        <a href="/" class="logo">
+        <!-- LOGO -->
+        <a href="{% url 'home' %}" class="logo">
             <span class="logo-icon">P</span>
             <span class="logo-text">Pinterest<span> Wallpapers</span></span>
         </a>
 
+        <!-- NAVIGATION -->
         <nav class="nav-links" id="navLinks">
-            <a href="/">{% translate "Explore" %}</a>
-            <a href="/?category=gaming">{% translate "Categories" %}</a>
-            <a href="/#discover">{% translate "Discover" %}</a>
+            <a href="{% url 'home' %}">
+                {% translate "Explore" %}
+            </a>
+
+            <a href="{% url 'home' %}?category=gaming">
+                {% translate "Categories" %}
+            </a>
+
+            <a href="{% url 'home' %}#gallery">
+                {% translate "Discover" %}
+            </a>
         </nav>
 
+        <!-- ACTIONS -->
         <div class="nav-actions">
 
-            <form action="/" method="get" class="search-nav">
+            <!-- SEARCH -->
+            <form action="{% url 'home' %}" method="get" class="search-nav">
                 <span class="search-icon">⌕</span>
+
                 <input
                     type="search"
                     name="q"
@@ -47,14 +60,19 @@
                 >
             </form>
 
-            <form action="{% url 'set_language' %}"
-                  method="post"
-                  class="language-form">
+            <!-- LANGUAGE SWITCHER -->
+            <form
+                action="{% url 'set_language' %}"
+                method="post"
+                class="language-form"
+            >
                 {% csrf_token %}
 
-                <input type="hidden"
-                       name="next"
-                       value="{{ request.get_full_path }}">
+                <input
+                    type="hidden"
+                    name="next"
+                    value="{{ request.get_full_path }}"
+                >
 
                 <select
                     name="language"
@@ -78,18 +96,49 @@
                 </select>
             </form>
 
+            <!-- AUTHENTICATION -->
             {% if user.is_authenticated %}
-                <a href="/accounts/profile/" class="profile-button">
+
+                <a
+                    href="{% url 'accounts:profile' %}"
+                    class="profile-button"
+                >
                     {% translate "Profile" %}
                 </a>
+
+                <form
+                    method="post"
+                    action="{% url 'accounts:logout' %}"
+                    class="logout-form"
+                >
+                    {% csrf_token %}
+
+                    <button type="submit" class="profile-button">
+                        {% translate "Logout" %}
+                    </button>
+                </form>
+
             {% else %}
-                <a href="/accounts/login/" class="profile-button">
+
+                <a
+                    href="{% url 'accounts:login' %}"
+                    class="profile-button"
+                >
                     {% translate "Login" %}
                 </a>
+
+                <a
+                    href="{% url 'accounts:register' %}"
+                    class="profile-button"
+                >
+                    {% translate "Register" %}
+                </a>
+
             {% endif %}
 
         </div>
 
+        <!-- MOBILE MENU -->
         <button
             class="mobile-menu-button"
             id="mobileMenuButton"
@@ -102,14 +151,16 @@
     </div>
 </header>
 
+<!-- MAIN CONTENT -->
 <main>
     {% block content %}{% endblock %}
 </main>
 
+<!-- FOOTER -->
 <footer class="footer">
     <div class="footer-container">
 
-        <a href="/" class="logo footer-logo">
+        <a href="{% url 'home' %}" class="logo footer-logo">
             <span class="logo-icon">P</span>
             <span class="logo-text">Pinterest<span> Wallpapers</span></span>
         </a>

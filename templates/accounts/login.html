@@ -1,0 +1,92 @@
+
+{% extends 'base.html' %}
+{% load translations %}
+
+{% block title %}{% translate "Login" %} — Pinterest Wallpapers{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+    <div class="auth-card">
+
+        <div class="auth-logo">
+            <span class="logo-icon">P</span>
+        </div>
+
+        <span class="auth-eyebrow">PINTEREST WALLPAPERS</span>
+
+        <h1>{% translate "Welcome back" %}</h1>
+
+        <p class="auth-description">
+            {% translate "Sign in to your account and discover beautiful wallpapers." %}
+        </p>
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="auth-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="auth-field">
+                <label for="{{ form.username.id_for_label }}">
+                    {% translate "Username" %}
+                </label>
+                <input
+                    type="text"
+                    name="username"
+                    id="{{ form.username.id_for_label }}"
+                    class="auth-input"
+                    placeholder="{% translate 'Enter your username' %}"
+                    value="{{ form.username.value|default:'' }}"
+                    autocomplete="username"
+                    required
+                >
+                {{ form.username.errors }}
+            </div>
+
+            <div class="auth-field">
+                <label for="{{ form.password.id_for_label }}">
+                    {% translate "Password" %}
+                </label>
+                <input
+                    type="password"
+                    name="password"
+                    id="{{ form.password.id_for_label }}"
+                    class="auth-input"
+                    placeholder="{% translate 'Enter your password' %}"
+                    autocomplete="current-password"
+                    required
+                >
+                {{ form.password.errors }}
+            </div>
+
+            <input type="hidden" name="next" value="{{ next }}">
+
+            <button type="submit" class="auth-submit">
+                {% translate "Login" %}
+                <span>→</span>
+            </button>
+        </form>
+
+        <div class="auth-divider">
+            <span>{% translate "OR" %}</span>
+        </div>
+
+        <p class="auth-switch">
+            {% translate "Don't have an account?" %}
+            <a href="{% url 'accounts:register' %}">
+                {% translate "Create account" %}
+            </a>
+        </p>
+
+        <a href="{% url 'home' %}" class="auth-back">
+            ← {% translate "Back to home" %}
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

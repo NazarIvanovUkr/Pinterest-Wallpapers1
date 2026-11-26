@@ -1,0 +1,97 @@
+
+{% extends 'base.html' %}
+{% load translations %}
+
+{% block title %}{% translate "Register" %} — Pinterest Wallpapers{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+    <div class="auth-card">
+
+        <div class="auth-logo">
+            <span class="logo-icon">P</span>
+        </div>
+
+        <span class="auth-eyebrow">PINTEREST WALLPAPERS</span>
+
+        <h1>{% translate "Create account" %}</h1>
+
+        <p class="auth-description">
+            {% translate "Join us and discover your favorite wallpapers." %}
+        </p>
+
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="auth-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="auth-field">
+                <label for="{{ form.username.id_for_label }}">
+                    {% translate "Username" %}
+                </label>
+
+                {{ form.username }}
+
+                {{ form.username.errors }}
+            </div>
+
+            <div class="auth-field">
+                <label for="{{ form.email.id_for_label }}">
+                    Email
+                </label>
+
+                {{ form.email }}
+
+                {{ form.email.errors }}
+            </div>
+
+            <div class="auth-field">
+                <label for="{{ form.password1.id_for_label }}">
+                    {% translate "Password" %}
+                </label>
+
+                {{ form.password1 }}
+
+                {{ form.password1.errors }}
+            </div>
+
+            <div class="auth-field">
+                <label for="{{ form.password2.id_for_label }}">
+                    {% translate "Confirm password" %}
+                </label>
+
+                {{ form.password2 }}
+
+                {{ form.password2.errors }}
+            </div>
+
+            <button type="submit" class="auth-submit">
+                {% translate "Create account" %}
+                <span>→</span>
+            </button>
+        </form>
+
+        <div class="auth-divider">
+            <span>{% translate "OR" %}</span>
+        </div>
+
+        <p class="auth-switch">
+            {% translate "Already have an account?" %}
+            <a href="{% url 'accounts:login' %}">
+                {% translate "Login" %}
+            </a>
+        </p>
+
+        <a href="{% url 'home' %}" class="auth-back">
+            ← {% translate "Back to home" %}
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}
