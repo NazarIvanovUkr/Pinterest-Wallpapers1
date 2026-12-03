@@ -26,7 +26,7 @@
             <p><strong>Email:</strong> {{ user.email|default:"—" }}</p>
         </div>
 
-        <a href="{% url 'home' %}" class="auth-submit">
+        <a href="{% url 'wallpapers:home' %}" class="auth-submit">
             {% translate "Explore wallpapers" %}
         </a>
 

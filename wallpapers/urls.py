@@ -1,12 +1,10 @@
 from django.urls import path
 from . import views
 
-urlpatterns = [
-    path('', views.home, name='home'),
+app_name = "wallpapers"
 
-    path(
-        'wallpaper/<int:pk>/',
-        views.wallpaper_detail,
-        name='wallpaper_detail'
-    ),
+urlpatterns = [
+    path("", views.home, name="home"),
+    path("create/", views.create_wallpaper, name="create_wallpaper"),
+    path("<int:pk>/", views.wallpaper_detail, name="wallpaper_detail"),
 ]

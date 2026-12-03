@@ -1,5 +1,25 @@
 from django.shortcuts import render, get_object_or_404
 from .models import Wallpaper
+from django.shortcuts import render, redirect
+from django.contrib.auth.decorators import login_required
+from .forms import WallpaperCreateForm
+
+
+@login_required(login_url="accounts:login")
+def create_wallpaper(request):
+    if request.method == "POST":
+        form = WallpaperCreateForm(request.POST, request.FILES)
+
+        if form.is_valid():
+            wallpaper = form.save(commit=False)
+            wallpaper.save()
+            return redirect("wallpapers:home")
+    else:
+        form = WallpaperCreateForm()
+
+    return render(request, "Wallpaper_creater.html", {
+        "form": form
+    })
 
 def home(request):
     wallpapers = Wallpaper.objects.all()
@@ -32,9 +52,9 @@ def home(request):
 def wallpaper_detail(request, pk):
     wallpaper = get_object_or_404(Wallpaper, pk=pk)
 
-    related_wallpapers = Wallpaper.objects.filter(
-        category=wallpaper.category,
-    ).exclude(pk=wallpaper.pk)[:8]
+    return render(request, "wallpaper_detail.html", {
+        "wallpaper": wallpaper
+    })
 
     context = {
         'wallpaper': wallpaper,

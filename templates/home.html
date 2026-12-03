@@ -23,7 +23,7 @@
             {% translate "Discover beautiful wallpapers for your desktop, smartphone and creative setup." %}
         </p>
 
-        <form method="GET" action="{% url 'home' %}" class="hero-search">
+        <form method="GET" action="{% url 'wallpapers:home' %}" class="hero-search">
             <span class="search-icon">⌕</span>
 
             <input
@@ -95,13 +95,13 @@
 
     <div class="category-list">
 
-        <a href="{% url 'home' %}"
+        <a href="{% url 'wallpapers:home' %}"
            class="category-chip {% if not selected_category %}selected{% endif %}">
             {% translate "All" %}
         </a>
 
         {% for value, label in categories %}
-            <a href="{% url 'home' %}?category={{ value }}"
+            <a href="{% url 'wallpapers:home' %}?category={{ value }}"
                class="category-chip {% if selected_category == value %}selected{% endif %}">
                 {% translate label %}
             </a>
@@ -147,7 +147,7 @@
 
             <article class="wallpaper-card">
 
-                <a href="{% url 'wallpaper_detail' wallpaper.pk %}"
+                <a href="{% url 'wallpapers:wallpaper_detail' wallpaper.pk %}"
                    class="wallpaper-image-link">
 
                     <img
@@ -215,7 +215,7 @@
                     {% translate "Try another search or choose a different category." %}
                 </p>
 
-                <a href="{% url 'home' %}" class="primary-button">
+                <a href="{% url 'wallpapers:home' %}" class="primary-button">
                     {% translate "Explore all wallpapers" %}
                 </a>
 

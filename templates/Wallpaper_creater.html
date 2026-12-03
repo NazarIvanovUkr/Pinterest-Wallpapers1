@@ -1,0 +1,291 @@
+
+{% extends "base.html" %}
+{% load static i18n %}
+
+{% block title %}Wallpaper Creator{% endblock %}
+
+{% block content %}
+
+<section class="create-section">
+
+    <header class="create-header">
+        <span class="create-eyebrow">WALLPAPER STUDIO</span>
+        <h1>Wallpaper Creator</h1>
+        <p>Добавь свои обои и поделись ими с другими.</p>
+    </header>
+
+    <div class="create-card">
+
+        <form method="POST"
+              enctype="multipart/form-data"
+              class="create-form">
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="create-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="upload-preview">
+
+                <div class="upload-placeholder" id="uploadPlaceholder">
+                    <span class="upload-icon">＋</span>
+                    <h3>Загрузи свои обои</h3>
+                    <p>Выбери изображение со своего компьютера</p>
+
+                    <label for="id_image" class="upload-button">
+                        Выбрать изображение
+                    </label>
+                </div>
+
+                <img id="previewImage" src="" alt="Wallpaper preview">
+
+            </div>
+
+            <div class="create-file">
+                {{ form.image }}
+            </div>
+
+            {% for field in form %}
+                {% if field.name != "image" %}
+                    <div class="create-field">
+
+                        <label>{{ field.label }}</label>
+
+                        {{ field }}
+
+                        {% for error in field.errors %}
+                            <small class="create-error">{{ error }}</small>
+                        {% endfor %}
+
+                    </div>
+                {% endif %}
+            {% endfor %}
+
+            <button type="submit" class="create-submit">
+                Опубликовать обои
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+<style>
+
+/* CREATE WALLPAPER */
+
+.create-section {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.create-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.create-eyebrow {
+    color: #e60023;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.create-header h1 {
+    color: #fff;
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.create-header p {
+    color: #929292;
+}
+
+.create-card {
+    background: #181818;
+    border: 1px solid #292929;
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.create-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* IMAGE UPLOAD */
+
+.upload-preview {
+    min-height: 280px;
+    background: #101010;
+    border: 2px dashed #444;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.upload-placeholder {
+    text-align: center;
+    padding: 25px;
+}
+
+.upload-icon {
+    color: #e60023;
+    font-size: 48px;
+    font-weight: 300;
+}
+
+.upload-placeholder h3 {
+    color: white;
+    margin: 10px 0;
+}
+
+.upload-placeholder p {
+    color: #929292;
+    font-size: 14px;
+}
+
+#previewImage {
+    display: none;
+    max-width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+}
+
+.upload-button {
+    display: inline-block;
+    background: #e60023;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: .2s;
+}
+
+.upload-button:hover {
+    background: #c9001e;
+}
+
+/* HIDDEN FILE INPUT */
+
+.create-file {
+    display: none;
+}
+
+/* FORM FIELDS */
+
+.create-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.create-field label {
+    color: #eee;
+    font-weight: 600;
+}
+
+.create-field input,
+.create-field select,
+.create-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    background: #101010;
+    border: 1px solid #333;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+.create-field input:focus,
+.create-field select:focus,
+.create-field textarea:focus {
+    border-color: #e60023;
+}
+
+.create-field select option {
+    background: #181818;
+    color: white;
+}
+
+/* BUTTON */
+
+.create-submit {
+    border: none;
+    background: #e60023;
+    color: white;
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 15px;
+    transition: .2s;
+}
+
+.create-submit:hover {
+    background: #c9001e;
+    transform: translateY(-2px);
+}
+
+/* ERRORS */
+
+.create-errors,
+.create-error {
+    color: #ff5555;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+
+    .create-section {
+        margin: 30px auto;
+    }
+
+    .create-card {
+        padding: 18px;
+    }
+
+    .create-header h1 {
+        font-size: 29px;
+    }
+
+}
+
+</style>
+
+<script>
+
+const imageInput = document.getElementById("id_image");
+const previewImage = document.getElementById("previewImage");
+const uploadPlaceholder = document.getElementById("uploadPlaceholder");
+
+if (imageInput) {
+    imageInput.addEventListener("change", function () {
+
+        const file = this.files[0];
+
+        if (file) {
+            previewImage.src = URL.createObjectURL(file);
+            previewImage.style.display = "block";
+            uploadPlaceholder.style.display = "none";
+        }
+
+    });
+}
+
+</script>
+
+{% endblock %}

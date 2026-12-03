@@ -3,17 +3,22 @@
 
 <!DOCTYPE html>
 <html lang="{{ LANGUAGE_CODE|default:'uk' }}">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>{% block title %}Pinterest Wallpapers{% endblock %}</title>
+    <title>
+        {% block title %}Wallpapers{% endblock %}
+    </title>
 
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
 
     {% block extra_css %}{% endblock %}
 </head>
@@ -21,163 +26,202 @@
 <body>
 
 <header class="navbar">
+
     <div class="navbar-container">
 
         <!-- LOGO -->
-        <a href="{% url 'home' %}" class="logo">
-            <span class="logo-icon">P</span>
-            <span class="logo-text">Pinterest<span> Wallpapers</span></span>
+        <a href="{% url 'wallpapers:home' %}" class="logo">
+
+            <span class="logo-icon">V</span>
+
+            <span class="logo-text">
+                Wallpapers
+            </span>
+
         </a>
+
 
         <!-- NAVIGATION -->
         <nav class="nav-links" id="navLinks">
-            <a href="{% url 'home' %}">
+
+            <a href="{% url 'wallpapers:home' %}">
                 {% translate "Explore" %}
             </a>
 
-            <a href="{% url 'home' %}?category=gaming">
+            <a href="{% url 'wallpapers:home' %}#categories">
                 {% translate "Categories" %}
             </a>
 
-            <a href="{% url 'home' %}#gallery">
+            <a href="{% url 'wallpapers:home' %}#gallery">
                 {% translate "Discover" %}
             </a>
+
+            <!-- CREATE WALLPAPER -->
+            <a href="{% url 'wallpapers:create_wallpaper' %}">
+                {% translate "Create wallpaper" %}
+            </a>
+
         </nav>
 
-        <!-- ACTIONS -->
+
+        <!-- RIGHT ACTIONS -->
         <div class="nav-actions">
 
             <!-- SEARCH -->
-            <form action="{% url 'home' %}" method="get" class="search-nav">
-                <span class="search-icon">⌕</span>
+            <form action="{% url 'wallpapers:home' %}"
+                method="GET"
+                class="search-nav">
 
                 <input
-                    type="search"
+                    type="text"
                     name="q"
                     placeholder="{% translate 'Search wallpapers...' %}"
-                    aria-label="{% translate 'Search' %}"
                     value="{{ request.GET.q|default:'' }}"
                 >
+
+                <button type="submit">
+                    <i class="search-icon">⌕</i>
+                </button>
+
             </form>
 
+
             <!-- LANGUAGE SWITCHER -->
-            <form
-                action="{% url 'set_language' %}"
-                method="post"
-                class="language-form"
-            >
+            <form action="{% url 'set_language' %}"
+                  method="POST"
+                  class="language-form">
+
                 {% csrf_token %}
 
-                <input
-                    type="hidden"
-                    name="next"
-                    value="{{ request.get_full_path }}"
-                >
+                <input type="hidden"
+                       name="next"
+                       value="{{ request.get_full_path }}">
 
-                <select
-                    name="language"
-                    aria-label="{% translate 'Select language' %}"
-                    onchange="this.form.submit()"
-                >
+                <select name="language"
+                        onchange="this.form.submit()">
+
                     <option value="uk"
                         {% if LANGUAGE_CODE == 'uk' %}selected{% endif %}>
-                        🇺🇦 UA
+                        UA
                     </option>
 
                     <option value="ru"
                         {% if LANGUAGE_CODE == 'ru' %}selected{% endif %}>
-                        🇷🇺 RU
+                        RU
                     </option>
 
                     <option value="en"
                         {% if LANGUAGE_CODE == 'en' %}selected{% endif %}>
-                        🇬🇧 EN
+                        EN
                     </option>
+
                 </select>
+
             </form>
+
 
             <!-- AUTHENTICATION -->
             {% if user.is_authenticated %}
 
-                <a
-                    href="{% url 'accounts:profile' %}"
-                    class="profile-button"
-                >
-                    {% translate "Profile" %}
+                <a href="{% url 'accounts:profile' %}"
+                   class="profile-button">
+
+                    {{ user.username }}
+
                 </a>
 
-                <form
-                    method="post"
-                    action="{% url 'accounts:logout' %}"
-                    class="logout-form"
-                >
+                <form action="{% url 'accounts:logout' %}"
+                      method="POST"
+                      class="logout-form">
+
                     {% csrf_token %}
 
-                    <button type="submit" class="profile-button">
+                    <button type="submit">
                         {% translate "Logout" %}
                     </button>
+
                 </form>
 
             {% else %}
 
-                <a
-                    href="{% url 'accounts:login' %}"
-                    class="profile-button"
-                >
+                <a href="{% url 'accounts:login' %}">
                     {% translate "Login" %}
                 </a>
 
-                <a
-                    href="{% url 'accounts:register' %}"
-                    class="profile-button"
-                >
+                <a href="{% url 'accounts:register' %}"
+                   class="register-button">
+
                     {% translate "Register" %}
+
                 </a>
 
             {% endif %}
 
         </div>
 
-        <!-- MOBILE MENU -->
-        <button
-            class="mobile-menu-button"
-            id="mobileMenuButton"
-            type="button"
-            aria-label="{% translate 'Menu' %}"
-        >
+
+        <!-- MOBILE MENU BUTTON -->
+        <button class="mobile-menu-button"
+                id="mobileMenuButton"
+                type="button"
+                aria-label="Open menu">
+
             ☰
+
         </button>
 
     </div>
+
 </header>
+
 
 <!-- MAIN CONTENT -->
 <main>
-    {% block content %}{% endblock %}
+
+    {% block content %}
+
+    {% endblock %}
+
 </main>
+
 
 <!-- FOOTER -->
 <footer class="footer">
+
     <div class="footer-container">
 
-        <a href="{% url 'home' %}" class="logo footer-logo">
-            <span class="logo-icon">P</span>
-            <span class="logo-text">Pinterest<span> Wallpapers</span></span>
-        </a>
+        <div class="footer-brand">
 
-        <p>
-            {% translate "Discover beautiful wallpapers for your desktop, smartphone and creative setup." %}
-        </p>
+            <a href="{% url 'wallpapers:home' %}" class="logo">
+
+                <span class="logo-icon">V</span>
+
+                <span class="logo-text">
+                    Wallpapers
+                </span>
+
+            </a>
+
+            <p>
+                {% translate "Discover beautiful wallpapers and find inspiration every day." %}
+            </p>
+
+        </div>
+
 
         <div class="footer-bottom">
-            <span>
-                © {% now "Y" %} Pinterest Wallpapers.
+
+            <p>
+                © {% now "Y" %} Wallpapers.
                 {% translate "All rights reserved." %}
-            </span>
+            </p>
+
         </div>
 
     </div>
+
 </footer>
+
 
 <script src="{% static 'js/main.js' %}"></script>
 

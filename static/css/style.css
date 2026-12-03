@@ -1114,3 +1114,165 @@ input {
         padding: 12px;
     }
 }
+
+
+/* CREATE WALLPAPER */
+
+.create-section {
+    max-width: 850px;
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+.create-header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.create-eyebrow {
+    color: #e60023;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.create-header h1 {
+    color: #fff;
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.create-header p {
+    color: #929292;
+}
+
+.create-card {
+    background: #181818;
+    border: 1px solid #292929;
+    border-radius: 20px;
+    padding: 30px;
+}
+
+.create-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.upload-preview {
+    min-height: 280px;
+    background: #101010;
+    border: 2px dashed #444;
+    border-radius: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.upload-placeholder {
+    text-align: center;
+    padding: 25px;
+}
+
+.upload-icon {
+    color: #e60023;
+    font-size: 48px;
+    font-weight: 300;
+}
+
+.upload-placeholder h3 {
+    color: white;
+    margin: 10px 0;
+}
+
+.upload-placeholder p {
+    color: #929292;
+    font-size: 14px;
+}
+
+#previewImage {
+    display: none;
+    max-width: 100%;
+    max-height: 420px;
+    object-fit: contain;
+}
+
+.upload-button {
+    display: inline-block;
+    background: #e60023;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.upload-button:hover {
+    background: #c9001e;
+}
+
+.create-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.create-field label {
+    color: #eee;
+    font-weight: 600;
+}
+
+.create-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    background: #101010;
+    border: 1px solid #333;
+    border-radius: 10px;
+    color: white;
+    outline: none;
+}
+
+.create-input:focus {
+    border-color: #e60023;
+}
+
+.create-file {
+    display: none;
+}
+
+.create-submit {
+    border: none;
+    background: #e60023;
+    color: white;
+    padding: 16px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.create-submit:hover {
+    background: #c9001e;
+}
+
+.create-errors,
+.create-error {
+    color: #ff5555;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .create-section {
+        margin: 30px auto;
+    }
+
+    .create-card {
+        padding: 18px;
+    }
+
+    .create-header h1 {
+        font-size: 29px;
+    }
+}
