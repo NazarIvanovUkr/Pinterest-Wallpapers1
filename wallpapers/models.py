@@ -1,5 +1,5 @@
-#wallpapers/models.py
 from django.db import models
+from django.conf import settings
 
 
 class Wallpaper(models.Model):
@@ -22,9 +22,15 @@ class Wallpaper(models.Model):
         TABLET = 'tablet', 'Tablet'
         DUAL = 'dual', 'Dual Monitor'
 
-    title = models.CharField(
-        max_length=150,
-        verbose_name='Назва'
+    title = models.CharField(max_length=150, verbose_name='Назва')
+
+    created_by = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='created_wallpapers',
+        verbose_name='Автор'
     )
 
     image = models.ImageField(
@@ -79,3 +85,54 @@ class Wallpaper(models.Model):
 
     def __str__(self):
         return self.title
+
+
+class Like(models.Model):
+    wallpaper = models.ForeignKey(
+        Wallpaper,
+        on_delete=models.CASCADE,
+        related_name='likes'
+    )
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='wallpaper_likes'
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['wallpaper', 'user'],
+                name='unique_wallpaper_like'
+            )
+        ]
+
+    def __str__(self):
+        return f'{self.user} — {self.wallpaper}'
+
+
+class Comment(models.Model):
+    wallpaper = models.ForeignKey(
+        Wallpaper,
+        on_delete=models.CASCADE,
+        related_name='comments'
+    )
+
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name='wallpaper_comments'
+    )
+
+    text = models.TextField(max_length=1000)
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+
+    def __str__(self):
+        return f'Комментарий от {self.user}'

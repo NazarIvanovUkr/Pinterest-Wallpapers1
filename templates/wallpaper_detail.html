@@ -1,127 +1,181 @@
 
-{% extends 'base.html' %}
+{% extends "base.html" %}
+{% load static %}
 
-{% block title %}{{ wallpaper.title }} — Wallpapers{% endblock %}
+{% block title %}{{ wallpaper.title }} | Wallpapers{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/wallpaper_detail.css' %}">
+{% endblock %}
 
 {% block content %}
 
-<section class="detail-section">
+<div class="detail-container">
 
     <a href="{% url 'wallpapers:home' %}" class="back-link">
-        ← Back to wallpapers
+        ← Назад к обоям
     </a>
 
-    <div class="detail-card">
+    <div class="wallpaper-detail">
 
-        <div>
-            <img
-                src="{{ wallpaper.image.url }}"
-                alt="{{ wallpaper.title }}"
-                class="detail-image"
-            >
+        <div class="wallpaper-image">
+            <img src="{{ wallpaper.image.url }}" alt="{{ wallpaper.title }}">
         </div>
 
-        <div class="detail-info">
+        <div class="wallpaper-info">
 
-            <span class="section-label">
-                {{ wallpaper.get_category_display|upper }}
+            <span class="wallpaper-category">
+                {{ wallpaper.get_category_display }}
             </span>
 
             <h1>{{ wallpaper.title }}</h1>
 
-            <p class="detail-description">
-                {% if wallpaper.description %}
-                    {{ wallpaper.description }}
-                {% else %}
-                    Beautiful wallpaper for your device.
-                {% endif %}
+            <p class="wallpaper-description">
+                {{ wallpaper.description|default:"Опис відсутній." }}
             </p>
 
-            <div class="detail-meta">
-
+            <div class="wallpaper-meta">
                 <div>
-                    <span>Device</span>
+                    <span>Устройство</span>
                     <strong>{{ wallpaper.get_device_type_display }}</strong>
                 </div>
 
                 <div>
-                    <span>Resolution</span>
-                    <strong>
-                        {{ wallpaper.resolution|default:"Not specified" }}
-                    </strong>
+                    <span>Разрешение</span>
+                    <strong>{{ wallpaper.resolution|default:"Не указано" }}</strong>
                 </div>
 
                 <div>
-                    <span>Downloads</span>
-                    <strong>{{ wallpaper.download }}</strong>
+                    <span>Загрузки</span>
+                    <strong>{{ wallpaper.downloads }}</strong>
                 </div>
 
                 <div>
-                    <span>Added</span>
+                    <span>Дата публикации</span>
                     <strong>{{ wallpaper.created_at|date:"d.m.Y" }}</strong>
                 </div>
+            </div>
+
+            <div class="wallpaper-actions">
+
+                <a href="{{ wallpaper.image.url }}"
+                   download
+                   class="download-btn">
+                    ↓ Скачать обои
+                </a>
+
+                {% if user.is_authenticated %}
+                <form method="POST"
+                      action="{% url 'wallpapers:toggle_like' wallpaper.pk %}">
+                    {% csrf_token %}
+
+                    <button type="submit" class="like-btn">
+                        {% if is_liked %}
+                            ♥ Убрать лайк
+                        {% else %}
+                            ♡ Нравится
+                        {% endif %}
+                    </button>
+                </form>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}" class="like-btn">
+                        ♡ Войти, чтобы поставить лайк
+                    </a>
+                {% endif %}
 
             </div>
 
-            <a
-                href="{{ wallpaper.image.url }}"
-                download
-                class="download-button"
-            >
-                ↓ Download wallpaper
-            </a>
+            {% if user.is_authenticated and wallpaper.created_by_id == user.id %}
+            <form method="POST"
+                  action="{% url 'wallpapers:delete_wallpaper' wallpaper.pk %}"
+                  onsubmit="return confirm('Вы действительно хотите удалить эти обои?');"
+                  class="delete-form">
 
-        </div>
+                {% csrf_token %}
 
-    </div>
+                <button type="submit" class="delete-wallpaper-btn">
+                    🗑 Удалить мои обои
+                </button>
+            </form>
+            {% endif %}
 
-</section>
-
-
-{% if related_wallpapers %}
-
-<section class="gallery-section">
-
-    <div class="section-heading">
-        <div>
-            <span class="section-label">MORE INSPIRATION</span>
-            <h2>Related wallpapers</h2>
         </div>
     </div>
 
-    <div class="wallpaper-grid">
+    <!-- Комментарии -->
 
-        {% for item in related_wallpapers %}
+    <section class="comments-section">
 
-        <article class="wallpaper-card">
+        <h2>Комментарии</h2>
 
-            <a href="{% url 'wallpaper_detail' item.pk %}"
-               class="wallpaper-image-link">
+        {% if user.is_authenticated %}
 
-                <img
-                    src="{{ item.image.url }}"
-                    alt="{{ item.title }}"
-                    class="wallpaper-image"
-                    loading="lazy"
-                >
+        <form method="POST"
+              action="{% url 'wallpapers:add_comment' wallpaper.pk %}"
+              class="comment-form">
 
-            </a>
+            {% csrf_token %}
 
-            <div class="wallpaper-info">
-                <div>
-                    <h3>{{ item.title }}</h3>
-                    <p>{{ item.get_device_type_display }}</p>
+            <textarea name="text"
+                      placeholder="Напишите комментарий..."
+                      maxlength="1000"
+                      required></textarea>
+
+            <button type="submit" class="comment-submit">
+                Отправить
+            </button>
+        </form>
+
+        {% else %}
+
+        <p class="login-message">
+            <a href="{% url 'accounts:login' %}">Войдите</a>,
+            чтобы оставить комментарий.
+        </p>
+
+        {% endif %}
+
+        <div class="comments-list">
+
+            {% for comment in comments %}
+
+            <div class="comment-card">
+
+                <div class="comment-header">
+                    <strong>{{ comment.user.username }}</strong>
+
+                    <span>{{ comment.created_at|date:"d.m.Y H:i" }}</span>
                 </div>
+
+                <p>{{ comment.text|linebreaksbr }}</p>
+
+                {% if user.is_authenticated and comment.user_id == user.id %}
+                <form method="POST"
+                      action="{% url 'wallpapers:delete_comment' comment.id %}"
+                      onsubmit="return confirm('Удалить комментарий?');">
+
+                    {% csrf_token %}
+
+                    <button type="submit" class="delete-comment">
+                        Удалить комментарий
+                    </button>
+                </form>
+                {% endif %}
+
             </div>
 
-        </article>
+            {% empty %}
 
-        {% endfor %}
+            <p class="no-comments">
+                Пока комментариев нет. Будьте первым!
+            </p>
 
-    </div>
+            {% endfor %}
 
-</section>
+        </div>
 
-{% endif %}
+    </section>
+
+</div>
 
 {% endblock %}
