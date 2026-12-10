@@ -151,7 +151,7 @@
 
                 {% if user.is_authenticated and comment.user_id == user.id %}
                 <form method="POST"
-                      action="{% url 'wallpapers:delete_comment' comment.id %}"
+                      action="{% url 'wallpapers:delete_comment' wallpaper.pk comment.id %}"
                       onsubmit="return confirm('Удалить комментарий?');">
 
                     {% csrf_token %}
