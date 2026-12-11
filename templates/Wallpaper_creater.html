@@ -1,5 +1,5 @@
-
 {% extends "base.html" %}
+{% load static i18n translations %}
 {% load static i18n %}
 
 {% block title %}Wallpaper Creator{% endblock %}
@@ -30,17 +30,23 @@
 
             <div class="upload-preview">
 
-                <div class="upload-placeholder" id="uploadPlaceholder">
-                    <span class="upload-icon">＋</span>
-                    <h3>Загрузи свои обои</h3>
-                    <p>Выбери изображение со своего компьютера</p>
+            <div class="upload-placeholder" id="uploadPlaceholder">
+                <span class="upload-icon">＋</span>
 
-                    <label for="id_image" class="upload-button">
-                        Выбрать изображение
-                    </label>
-                </div>
+                <h3>Загрузи свои обои</h3>
 
-                <img id="previewImage" src="" alt="Wallpaper preview">
+                <p>Выбери изображение со своего компьютера</p>
+
+                <label for="id_image" class="upload-button">
+                    Выбрать изображение
+                </label>
+            </div>
+
+            <img id="previewImage" src="" alt="Wallpaper preview">
+
+            <p id="resolutionInfo" class="resolution-info">
+                Разрешение: не определено
+            </p>
 
             </div>
 
@@ -51,15 +57,12 @@
             {% for field in form %}
                 {% if field.name != "image" %}
                     <div class="create-field">
-
                         <label>{{ field.label }}</label>
-
                         {{ field }}
 
                         {% for error in field.errors %}
                             <small class="create-error">{{ error }}</small>
                         {% endfor %}
-
                     </div>
                 {% endif %}
             {% endfor %}
@@ -132,6 +135,7 @@
     overflow: hidden;
     position: relative;
 }
+
 
 .upload-placeholder {
     text-align: center;

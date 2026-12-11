@@ -1159,6 +1159,8 @@ input {
     gap: 22px;
 }
 
+/* IMAGE UPLOAD */
+
 .upload-preview {
     min-height: 280px;
     background: #101010;
@@ -1168,6 +1170,18 @@ input {
     justify-content: center;
     align-items: center;
     overflow: hidden;
+    position: relative;
+}
+
+.resolution-info {
+    margin-top: 15px;
+    color: #aaa;
+    font-size: 14px;
+    text-align: center;
+}
+
+.resolution-info strong {
+    color: #fff;
 }
 
 .upload-placeholder {

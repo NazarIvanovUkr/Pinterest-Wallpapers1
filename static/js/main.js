@@ -76,3 +76,71 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 });
+
+        // WALLPAPER RESOLUTION DETECTION
+
+    const imageInput = document.getElementById('id_image');
+    const previewImage = document.getElementById('previewImage');
+    const uploadPlaceholder = document.getElementById('uploadPlaceholder');
+    const resolutionInfo = document.getElementById('resolutionInfo');
+
+    const widthInput = document.getElementById('id_width');
+    const heightInput = document.getElementById('id_height');
+
+    if (imageInput) {
+        imageInput.addEventListener('change', function () {
+            const file = this.files[0];
+
+            if (!file) return;
+
+            if (!file.type.startsWith('image/')) {
+                if (resolutionInfo) {
+                    resolutionInfo.textContent = 'Выберите изображение.';
+                }
+                return;
+            }
+
+            const imageUrl = URL.createObjectURL(file);
+            const image = new Image();
+
+            image.onload = function () {
+                const width = image.naturalWidth;
+                const height = image.naturalHeight;
+
+                if (widthInput) {
+                    widthInput.value = width;
+                }
+
+                if (heightInput) {
+                    heightInput.value = height;
+                }
+
+                if (resolutionInfo) {
+                    resolutionInfo.innerHTML =
+                        `Определено автоматически: <strong>${width} × ${height} px</strong>`;
+                }
+
+                if (previewImage) {
+                    previewImage.src = imageUrl;
+                    previewImage.style.display = 'block';
+                }
+
+                if (uploadPlaceholder) {
+                    uploadPlaceholder.style.display = 'none';
+                }
+
+                URL.revokeObjectURL(imageUrl);
+            };
+
+            image.onerror = function () {
+                URL.revokeObjectURL(imageUrl);
+
+                if (resolutionInfo) {
+                    resolutionInfo.textContent =
+                        'Не удалось определить разрешение.';
+                }
+            };
+
+            image.src = imageUrl;
+        });
+    }
