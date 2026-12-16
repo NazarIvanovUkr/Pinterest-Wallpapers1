@@ -1,4 +1,3 @@
-
 {% load static i18n translations %}
 
 <!DOCTYPE html>
@@ -31,13 +30,9 @@
 
         <!-- LOGO -->
         <a href="{% url 'wallpapers:home' %}" class="logo">
-
-            <span class="logo-icon">V</span>
-
-            <span class="logo-text">
-                Wallpapers
-            </span>
-
+            <img src="{% static 'image/logo.webp' %}"
+                 alt="V Wallpapers"
+                 class="logo-image">
         </a>
 
 

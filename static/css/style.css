@@ -1290,3 +1290,12 @@ input {
         font-size: 29px;
     }
 }
+
+/* LOGO V WALLPAPERS */
+
+.logo-image {
+    width: 190px;
+    height: auto;
+    object-fit: contain;
+    display: block;
+}
